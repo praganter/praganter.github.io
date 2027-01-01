@@ -111,7 +111,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:90px 0 40px;color:var(--
 @media (max-width:960px){.cv{display:none}.cvb{display:inline-flex}.hero>.w,.lead-job{grid-template-columns:1fr;gap:30px}.pr article,.pr .s{grid-column:1/-1}.bars{padding-top:22px}.jobs,.ain{grid-template-columns:1fr;gap:28px}.flow,.gates{grid-template-columns:1fr;gap:26px}.flow>div+div::before,.gates li+li::before{right:auto;left:50%;top:auto;bottom:100%;width:0;height:26px;border-top:0;border-left:1.5px solid var(--blue)}.turn{height:26px;width:0;margin:0 auto;border-width:0 0 0 1.5px}.turn::after{display:none}}
 @media (max-width:720px){.w{padding:0 20px}header .w{flex-wrap:wrap;height:auto;gap:0;padding-block:6px}nav{order:3;width:100%;justify-content:space-between;gap:8px}nav a{font-size:.95rem}html{scroll-padding-top:110px}
 .hero{padding-top:34px}.row{gap:10px}.row .btn{padding:0 18px}.ctl .btn{flex:1 1 40%;min-width:0;padding:0 10px}.ctl dl{width:100%;justify-content:space-between;gap:10px}section{padding-top:88px}.h{margin-bottom:32px}
-.pr article{padding:26px 22px 0;min-height:0}.tir .art{height:300px}.b2 .sc{height:230px}.buy .sc{width:150%}.buy .ph{width:34%;bottom:-60px}.sk div{grid-template-columns:1fr;gap:2px}.end{margin-top:96px;padding-top:64px}.map{font-size:.76rem}}
+.pr article{padding:26px 22px;min-height:0}.pr .art{display:none}.sk div{grid-template-columns:1fr;gap:2px}.end{margin-top:96px;padding-top:64px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.cv,.pg img{transition:none}}
 </style>
   </head>
@@ -122,15 +122,16 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:90px 0 40px;color:var(--
     <main id="top">
       <div class="hero">
         <div class="w"><div><p class="who">Batuhan Yetgin, Senior Software Developer</p><h1>I cut a <span style="white-space:nowrap">470,000-invoice</span> run from 6 days to 4 hours.</h1></div>
-          <div><a class="cv" href="assets/CV.pdf" target="_blank" rel="noopener"><span class="pg"><img src="assets/shots/cv.webp" alt="" width="360" height="509" /></span><span><b>My CV</b>Experience, projects, skills</span><i>View PDF</i></a><p class="lead">7+ years in software, 5+ of them in Java and Spring Boot. I build billing, e-invoice and event-driven systems, and I use AI agents for testing and code review. Available immediately, remote or relocation.</p>
+          <div><a class="cv" href="assets/CV.pdf" target="_blank" rel="noopener"><span class="pg"><img src="assets/shots/cv.webp" alt="" width="360" height="509" /></span><span><b>My CV</b>Experience, projects, skills</span><i>View PDF</i></a><p class="lead">7+ years in software, 5+ of them in Java and Spring Boot. I build billing, e-invoice and event-driven systems, and I direct AI agents that write, test and review code. Available immediately, remote or relocation.</p>
             <div class="row"><a class="btn p" href="mailto:info@batuhanyetgin.dev">Email me</a><a class="btn cvb" href="assets/CV.pdf" target="_blank" rel="noopener">View CV</a><a class="btn" href="https://www.linkedin.com/in/batuhanyetgin" target="_blank" rel="noopener">LinkedIn</a></div></div></div>
       </div>
       <section id="experience"><div class="w"><h2 class="h">Experience</h2>
         <article class="lead-job" id="millenicom"><div><h3>Millenicom</h3><p class="role">Senior Software Developer<br />Jun 2024 to Dec 2026, remote</p>
           <div class="bars"><p>One full run of about 470,000 invoices</p><div class="bar b6"><b>6 days</b><i></i></div><div class="bar b4"><b>4 hours</b><i></i></div></div></div>
-          <ul><li><b>Faster billing.</b> Rebuilt the invoicing pipeline in Java and Spring Boot with parallel processing, RabbitMQ workers, batch database access and SQL tuning. Billing could then run daily instead of monthly.</li>
-            <li><b>Out of Oracle.</b> Owned the invoicing module and was the primary developer of the integration layer in a move from a legacy Oracle system to 15+ Java 17 microservices.</li>
-            <li><b>Safe reruns.</b> Moved billing calculations from PL/SQL to Java, prevented duplicate invoices and checked results against the old system.</li>
+          <ul><li><b>Migration from Oracle to Java.</b> The legacy system calculated and sent invoices one by one inside the Oracle database. I moved that whole process to Java and Spring Boot, as part of a migration to 15+ Java 17 microservices.</li>
+            <li><b>Faster billing.</b> Used parallel processing, RabbitMQ workers, batch database access and SQL tuning. Billing could then run daily instead of monthly.</li>
+            <li><b>Architecture decisions.</b> Decided the architecture of the invoicing module, which I owned, and of the integration layer, where I was the primary developer.</li>
+            <li><b>Safe reruns.</b> Made reruns idempotent to prevent duplicate invoices, and checked results against the old system.</li>
             <li><b>E-invoice and payments.</b> Built e-invoice and e-archive through a private integrator, and worked on payments, reconciliation, taxes, refunds and cancellations.</li>
             <li><b>Pricing without deployments.</b> Designed a rules engine that keeps billing logic in database tables, so most pricing changes no longer needed a deployment.</li>
             <li><b>Production support.</b> Resolved issues during live invoice delivery, and worked with external partners when the fault was on their side.</li></ul></article>
@@ -146,10 +147,10 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:90px 0 40px;color:var(--
           <article id="etom"><h3>Etom Cloud</h3><p class="role">Full Stack Developer<br />Aug 2019 to Aug 2020</p>
             <ul><li>Built REST APIs and MariaDB data models for CRM and hiring products at a 5-person startup.</li><li>Containerized 3 backend services with Docker.</li></ul></article></div>
         <p class="edu">B.S. in Computer Engineering, Trakya University, 2018. English (B2), Turkish (native).</p></div></section>
-      <section id="ai"><div class="w"><h2 class="h">Agents write code. Four checks decide if it ships.</h2>
+      <section id="ai"><div class="w"><h2 class="h">Agents write and check code.<br />I decide what ships.</h2>
         <div class="flow"><div><b>Me</b><p>I define the task, the limits and what counts as done.</p></div><div><b>Orchestrator</b><p>Splits the work, passes it to the right agents and carries messages between them.</p></div><div><b>20+ agents, one per service</b><p>Each knows its own microservice and opens sub-agents when needed.</p><div class="ag" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
         <div class="turn" aria-hidden="true"></div>
-        <ol class="gates"><li><b>1. Pre-push hook</b><p>My own hook looks for broken conventions and missing tests before code leaves the machine.</p></li><li><b>2. Tests and CI</b><p>The full pipeline has to pass.</p></li><li><b>3. Pull request review</b><p>A skill I wrote follows the review, applies fixes and tests again.</p></li><li><b>4. My own check</b><p>I read the change and compare findings with the source code and logs.</p></li></ol>
+        <ol class="gates"><li><b>1. Pre-push hook</b><p>My own hook looks for broken conventions and missing tests before code leaves the machine.</p></li><li><b>2. Tests and CI</b><p>The full pipeline has to pass.</p></li><li><b>3. Pull request review</b><p>A skill I wrote follows the review, applies fixes and tests again.</p></li><li><b>4. My own check</b><p>I read the change, compare findings with the source code and logs, and decide if it ships.</p></li></ol>
         <p class="back">I built this workflow for my own work at Millenicom, using Claude Code and Codex.</p>
         <div class="ain"><article><h3>AI inside a product</h3><p>In <a href="#buyruq">Buyruq</a>, I built the import that turns a cafe's online menu, PDFs and photos into a draft with the Claude API. The owner approves it before it goes live.</p></article>
           <article><h3>Vision on the phone</h3><p><a href="#tirtakip">Tır Takip</a> runs the XFeat and EfficientSAM models on the device. Camera images never leave the phone.</p></article>
